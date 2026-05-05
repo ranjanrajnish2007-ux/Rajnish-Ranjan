@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>New Samastipur Public School</title>
+  <style>
+    /* ========== Base Styles ========== */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f7fbff;
+      color: #222;
+    }
+
+    :root {
+      --main-blue: #2066c1;
+      --accent-blue: #3c8ded;
+      --white: #fff;
+      --light-bg: #eaf1fb;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ========== Header and Navigation ========== */
+    header {
+      background: var(--main-blue);
+      color: var(--white);
+      padding: 0.75rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .school-name {
+      font-size: 2rem;
+      letter-spacing: 1px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    nav {
+      margin-top: 0.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav li {
+      display: inline;
+    }
+
+    nav a {
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--accent-blue);
+      color: var(--white);
+    }
+
+    /* ========== Section Styles ========== */
+    section {
+      padding: 3rem 0 2rem 0;
+      min-height: 50px;
+    }
+
+    #home {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--light-bg);
+      border-radius: 10px;
+      margin-top: 2rem;
+      padding: 2rem 0;
+    }
+
+    .banner-image {
+      max-width: 350px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(32,102,193,0.1);
+      margin: 1.5rem auto 1.5rem 0;
+      display: block;
+    }
+
+    .home-content {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .welcome-btn {
+      margin-top: 1rem;
+      background: var(--main-blue);
+      color: var(--white);
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .welcome-btn:hover {
+      background: var(--accent-blue);
+    }
+
+    /* ========== About Section ========== */
+    #about {
+      background: var(--white);
+      border-radius: 10px;
+      margin: 2rem 0;
+    }
+    #about h2 { margin-top: 0; }
+
+    /* ========== Courses Section ========== */
+    #courses {
+      background: var(--light-bg);
+      border-radius: 10px;
+      margin: 2rem 0;
+    }
+
+    .course-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      justify-content: start;
+    }
+    .course-item {
+      background: var(--white);
+      border-left: 5px solid var(--main-blue);
+      padding: 1rem 1.5rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 7px rgba(32,102,193,0.05);
+      min-width: 220px;
+      flex: 1 1 220px;
+    }
+
+    /* ========== Contact Section ========== */
+    #contact {
+      background: var(--white);
+      border-radius: 10px;
+      margin: 2rem 0;
+      padding-bottom: 3rem;
+    }
+    .contact-form {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .contact-form label {
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #b5c9e5;
+      border-radius: 5px;
+      resize: none;
+      font-size: 1rem;
+      background: var(--light-bg);
+    }
+    .contact-form textarea {
+      min-height: 70px;
+    }
+    .contact-form button {
+      background: var(--main-blue);
+      color: var(--white);
+      border: none;
+      padding: 0.7rem;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .contact-form button:hover {
+      background: var(--accent-blue);
+    }
+    .error-message {
+      color: #c12a2a;
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
+      display: none;
+    }
+    .success-message {
+      color: #237a40;
+      font-size: 1.02rem;
+      margin-bottom: 0.8rem;
+      display: none;
+    }
+
+    /* ========== Responsive Design ========== */
+    @media (max-width: 700px) {
+      header .container {
+        width: 95%;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 0.3rem;
+        margin-top: 0.8rem;
+      }
+      #home {
+        flex-direction: column;
+        padding: 1.2rem 0;
+      }
+      .banner-image {
+        margin: 1.5rem auto;
+      }
+      .course-list {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======= HEADER AND NAVIGATION ======= -->
+  <header>
+    <div class="container">
+      <div class="school-name">New Samastipur Public School</div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#courses" class="nav-link">Courses</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======= HOME SECTION ======= -->
+  <section id="home" class="container">
+    <div class="home-content">
+      <h1>Welcome to New Samastipur Public School</h1>
+      <p>
+        Nurturing minds and building futures. We offer quality education and all-round development for every student in a caring environment.
+      </p>
+      <!-- Interactive Button: Shows Welcome Message -->
+      <button class="welcome-btn" id="showWelcomeBtn">Click Me!</button>
+      <div id="welcomeMessage" style="margin-top:1rem; font-size:1.2rem; color:var(--main-blue); display:none;">
+        <!-- JS inserts message here -->
+      </div>
+    </div>
+    <!-- Banner Image: You can replace src with your own image if preferred -->
+    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="School Banner" class="banner-image">
+  </section>
+
+  <!-- ======= ABOUT SECTION ======= -->
+  <section id="about" class="container">
+    <h2>About Us</h2>
+    <p>
+      Founded in the heart of Samastipur, <strong>New Samastipur Public School</strong> is committed to providing an inclusive and high-quality learning atmosphere. Our dedicated teachers focus on both academic achievement and moral values, helping students emerge as responsible, confident, and compassionate individuals.
+    </p>
+  </section>
+
+  <!-- ======= COURSES SECTION ======= -->
+  <section id="courses" class="container">
+    <h2>Our Courses</h2>
+    <ul class="course-list">
+      <li class="course-item">
+        <h3>Mathematics & Science</h3>
+        <p>Building strong fundamentals in logical reasoning and scientific concepts through interactive teaching and practice.</p>
+      </li>
+      <li class="course-item">
+        <h3>Languages & Literature</h3>
+        <p>Enhancing communication skills and linguistic abilities in Hindi, English, and Sanskrit with creative exercises.</p>
+      </li>
+      <li class="course-item">
+        <h3>Computer Education</h3>
+        <p>Empowering students with digital literacy, programming, and the essentials of computing for the modern world.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ======= CONTACT SECTION ======= -->
+  <section id="contact" class="container">
+    <h2>Contact Us</h2>
+    <form class="contact-form" id="contactForm" autocomplete="off" novalidate>
+      <div class="error-message" id="formError"></div>
+      <div class="success-message" id="formSuccess"></div>
+      <label for="name">Name<span style="color:#c12a2a">*</span></label>
+      <input type="text" id="name" name="name" placeholder="Your name" required>
+
+      <label for="email">Email<span style="color:#c12a2a">*</span></label>
+      <input type="email" id="email" name="email" placeholder="your@email.com" required>
+
+      <label for="message">Message<span style="color:#c12a2a">*</span></label>
+      <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <script>
+    // ========== NAVIGATION: Highlight active link ==========
+    // Update navigation link style on click/scroll
+    const navLinks = document.querySelectorAll('.nav-link');
+    function setActiveNavLink() {
+      const fromTop = window.scrollY;
+      navLinks.forEach(link => {
+        const section = document.querySelector(link.getAttribute('href'));
+        if (
+          section.offsetTop - 80 <= fromTop &&
+          section.offsetTop + section.offsetHeight - 80 > fromTop
+        ) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', setActiveNavLink);
+    // Smooth scroll on nav click
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({behavior: 'smooth'});
+      });
+    });
+
+    // ========== INTERACTIVE: "Welcome to our school!" Button ==========
+    document.getElementById('showWelcomeBtn').addEventListener('click', function() {
+      document.getElementById('welcomeMessage').textContent = "Welcome to our school!";
+      document.getElementById('welcomeMessage').style.display = "block";
+      // Optional: Hide after 3 seconds
+      setTimeout(function() {
+        document.getElementById('welcomeMessage').style.display = "none";
+      }, 3000);
+    });
+
+    // ========== CONTACT FORM VALIDATION ==========
+    // Validate email format using regex (simple version)
+    function isValidEmail(email) {
+      // Beginner-friendly regular expression for emails
+      return /^\S+@\S+\.\S+$/.test(email);
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();  // Prevent form from submitting normally
+
+      // Get form values and error display elements
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const errorBox = document.getElementById('formError');
+      const successBox = document.getElementById('formSuccess');
+
+      // Reset messages
+      errorBox.style.display = "none";
+      successBox.style.display = "none";
+      errorBox.textContent = "";
+      successBox.textContent = "";
+
+      // Check for empty fields
+      if (!name || !email || !message) {
+        errorBox.textContent = "Please fill in all fields.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      // Validate email
+      if (!isValidEmail(email)) {
+        errorBox.textContent = "Please enter a valid email address.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      // If validation passes, show alert and success message
+      alert("Thank you for contacting us, " + name + "!");
+      successBox.textContent = "Your message has been sent successfully!";
+      successBox.style.display = "block";
+      // Optionally reset form fields (except success message)
+      document.getElementById('contactForm').reset();
+    });
+  </script>
+</body>
+</html>
